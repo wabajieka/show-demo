@@ -57,13 +57,8 @@ if [ -n "$BROWSER" ]; then
   CHROME_PROFILE="${CHROME_PROFILE:-$HERE/run/chrome-profile}"
   mkdir -p "$CHROME_PROFILE"
   CHROME_FLAGS=(--user-data-dir="$CHROME_PROFILE" --disable-web-security --start-fullscreen)
-  # 有 NVIDIA 显卡时强制走独显（全分辨率更流畅）
-  if command -v nvidia-smi >/dev/null 2>&1 && nvidia-smi -L >/dev/null 2>&1; then
-    exec env __NV_PRIME_RENDER_OFFLOAD=1 __GLX_VENDOR_LIBRARY_NAME=nvidia \
-      "$BROWSER" "${CHROME_FLAGS[@]}" --use-angle=gl "$URL"
-  else
-    exec "$BROWSER" "${CHROME_FLAGS[@]}" "$URL"
-  fi
+  # 走默认 GPU（不要强制 NVIDIA / --use-angle=gl：混合显卡桌面会话会致 GPU 进程初始化失败）
+  exec "$BROWSER" "${CHROME_FLAGS[@]}" "$URL"
 fi
 
 if command -v firefox >/dev/null 2>&1; then

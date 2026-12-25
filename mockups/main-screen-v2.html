@@ -922,6 +922,19 @@ setInterval(() => {
     }
   }catch(e){ console.warn('[gl] init failed', e); gl = null; }
 
+  /* WebGL2 不可用/上下文丢失时给出可见提示，避免孪生面板一片黑 */
+  function glUnavailable(msg){
+    const wrap = cv && cv.parentElement;
+    if(!wrap || wrap.querySelector('.gl-msg')) return;
+    const d = document.createElement('div');
+    d.className = 'gl-msg';
+    d.textContent = msg;
+    d.style.cssText = 'position:absolute;inset:0;z-index:3;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;font-family:var(--mono);font-size:12px;line-height:2;color:var(--dim);pointer-events:none';
+    wrap.appendChild(d);
+  }
+  if(!gl) glUnavailable('WebGL 2 不可用，数字孪生无法显示。请去掉浏览器启动参数里的强制 NVIDIA / --use-angle=gl，并确认开启了硬件加速后刷新页面。');
+  else if(glcv) glcv.addEventListener('webglcontextlost', e => { e.preventDefault(); glUnavailable('WebGL 上下文丢失，请按 F5 刷新页面。'); });
+
   function col4(m, out){
     out[0]=m[0]; out[1]=m[4]; out[2]=m[8];  out[3]=m[12];
     out[4]=m[1]; out[5]=m[5]; out[6]=m[9];  out[7]=m[13];
