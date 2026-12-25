@@ -1,0 +1,13 @@
+streams:
+  monitor:
+    - rtsp://192.168.0.127:8554/monitor
+
+api:
+  listen: 127.0.0.1:1984
+  origin: "*"
+
+webrtc:
+  listen: 127.0.0.1:8555
+
+log:
+  level: info

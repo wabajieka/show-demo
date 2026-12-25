@@ -1,0 +1,13 @@
+# 本地构建/备份产物（体积大，可由源码重新生成）
+dist/
+backups/
+# 浏览器测试 profile 与运行日志
+tools/chrome-profile/
+tools/*.log
+tools/__pycache__/
+# 重复/中间数据：模型数据已内联在 urdf-full.js / urdf-mid.js 中
+mockups/urdf-full.bin
+mockups/urdf-mid.bin
+mockups/urdf-data-110.json
+# 截断的下载残留
+tools/go2rtc_win64.zip

@@ -1,0 +1,35 @@
+{
+  "screens": {
+    "main-screen-v2.html": {
+      "original": {
+        "kind": "bigscreen",
+        "size": "1920x1080"
+      }
+    },
+    "layout-a.html": {
+      "original": {
+        "kind": "bigscreen",
+        "size": "1920x1080"
+      }
+    },
+    "main-screen-v3-gold.html": {
+      "original": {
+        "kind": "bigscreen",
+        "size": "1920x1080"
+      }
+    },
+    "main-screen-v3-light.html": {
+      "original": {
+        "kind": "bigscreen",
+        "size": "1920x1080"
+      }
+    },
+    "themes.html": {
+      "original": {
+        "kind": "bigscreen",
+        "size": "1920x1080"
+      }
+    }
+  },
+  "format": "dsh-design-studio/page-settings@1"
+}

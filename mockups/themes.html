@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>大屏风格方案 · 三版对比</title>
+<meta name="dsh-design" content="bigscreen 1920x1080">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{min-height:100%;background:#0b0e14;color:#e8eef6;
+    font-family:"PingFang SC","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif}
+  .wrap{max-width:1880px;margin:0 auto;padding:34px 40px 44px}
+  h1{font-size:26px;font-weight:700;letter-spacing:.06em}
+  .sub{margin-top:8px;font-size:13.5px;color:#8b9bb0;letter-spacing:.04em;line-height:1.7}
+  .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin-top:28px}
+  .tile{background:#111722;border:1px solid rgba(140,170,200,.16);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:12px}
+  .shot{width:100%;aspect-ratio:16/9;border-radius:6px;overflow:hidden;border:1px solid rgba(140,170,200,.14);background:#000}
+  .shot iframe{width:100%;height:100%;border:0;display:block}
+  .name{display:flex;align-items:baseline;gap:10px;font-size:18px;font-weight:600;letter-spacing:.04em}
+  .tag{font-size:11px;font-weight:400;color:#8b9bb0;letter-spacing:.12em;border:1px solid rgba(140,170,200,.22);border-radius:999px;padding:2px 9px}
+  .desc{font-size:13px;color:#9fb0c4;line-height:1.75;min-height:44px}
+  .acts{display:flex;gap:10px;margin-top:2px}
+  a.btn{flex:1;text-align:center;text-decoration:none;font-size:13.5px;letter-spacing:.06em;padding:9px 10px;border-radius:6px;
+    background:#1c2636;color:#dce8f5;border:1px solid rgba(140,170,200,.22)}
+  a.btn:hover{background:#243148}
+  a.btn.primary{background:#1f5fa8;border-color:#2f74c4;color:#fff}
+  a.btn.primary:hover{background:#276fc0}
+  .foot{margin-top:26px;font-size:12px;color:#6f8095;line-height:1.8}
+  code{font-family:ui-monospace,Menlo,Consolas,monospace;color:#a9c4e0}
+  @media (max-width:1200px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>大屏风格方案 · 三版对比</h1>
+  <div class="sub">
+    三版功能、数据链路与机器人模型完全一致，但<b>版式与风格各不相同</b>：原版三栏指挥台、黑金沉浸影厅、宝武白汇报看板（以下缩略图为 16:9 实时渲染）。<br>
+    对比页里的链接带 <code>api=127.0.0.1</code> 指向本地模拟数据；真机部署时把 <code>api</code> 换成 <code>192.168.0.127</code> 或删掉该参数即可。
+  </div>
+
+  <div class="grid">
+    <div class="tile">
+      <a class="shot" target="_blank" href="main-screen-v2.html?api=127.0.0.1&lod=full&video=../118100664.mp4">
+        <iframe src="main-screen-v2.html?api=127.0.0.1&lod=mid&video=../118100664.mp4" loading="lazy" title="青蓝科技版"></iframe>
+      </a>
+      <div class="name">青蓝科技版（原版）<span class="tag">DEFAULT</span></div>
+      <div class="desc">版式：三栏指挥台（左数据 / 中视频 / 右孪生）。深空黑底 + 冷青主色 + 熔橙高亮，科技感最强，信息密度高，适合实时指挥盯屏。</div>
+      <div class="acts">
+        <a class="btn primary" target="_blank" href="main-screen-v2.html?api=127.0.0.1&lod=full&video=../118100664.mp4">打开全屏</a>
+      </div>
+    </div>
+
+    <div class="tile">
+      <a class="shot" target="_blank" href="main-screen-v3-gold.html?api=127.0.0.1&lod=full&video=../118100664.mp4">
+        <iframe src="main-screen-v3-gold.html?api=127.0.0.1&lod=mid&video=../118100664.mp4" loading="lazy" title="黑金典藏版"></iframe>
+      </a>
+      <div class="name">黑金典藏版<span class="tag">GOLD</span></div>
+      <div class="desc">版式：沉浸影厅（视频满屏铺底、两侧暗金毛玻璃浮层、步进条悬浮沉底）。暖黑 + 香槟金 + 衬线数字，最有仪式感，适合领导远看。</div>
+      <div class="acts">
+        <a class="btn primary" target="_blank" href="main-screen-v3-gold.html?api=127.0.0.1&lod=full&video=../118100664.mp4">打开全屏</a>
+      </div>
+    </div>
+
+    <div class="tile">
+      <a class="shot" target="_blank" href="main-screen-v3-light.html?api=127.0.0.1&lod=full&video=../118100664.mp4">
+        <iframe src="main-screen-v3-light.html?api=127.0.0.1&lod=mid&video=../118100664.mp4" loading="lazy" title="宝武白（浅色汇报版）"></iframe>
+      </a>
+      <div class="name">宝武白（浅色汇报版）<span class="tag">LIGHT</span></div>
+      <div class="desc">版式：汇报看板（顶部一排 KPI 卡、中间视频1 / 视频2 / 数字孪生三栏等宽、底部数据带、全宽步骤条）。白底 + 宝武蓝，亮环境/投影仪更清晰。</div>
+      <div class="acts">
+        <a class="btn primary" target="_blank" href="main-screen-v3-light.html?api=127.0.0.1&lod=full&video=../118100664.mp4">打开全屏</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">
+    全屏打开后是 1920×1080 固定舞台，浏览器窗口多大都会等比缩放；右侧数字孪生可用鼠标拖拽旋转。<br>
+    截图用：<code>file:///…/mockups/main-screen-v2.html?api=127.0.0.1&lod=full</code>（原版）/ <code>main-screen-v3-gold.html</code> / <code>main-screen-v3-light.html</code>。
+  </div>
+</div>
+</body>
+</html>

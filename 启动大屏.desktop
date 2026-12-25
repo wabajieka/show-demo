@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=启动大屏
+Comment=智能取样制样送样系统大屏演示（启动 go2rtc + Chrome 全屏）
+Exec=/home/dw/Project/展示方案/tools/launch-show.sh
+Terminal=false
+Categories=Utility;
